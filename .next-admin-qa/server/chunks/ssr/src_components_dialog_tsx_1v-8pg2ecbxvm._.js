@@ -1,0 +1,3 @@
+module.exports=[87021,a=>{"use strict";var b=a.i(87924),c=a.i(72131),d=a.i(33508);a.s(["f",0,function({title:a,children:e,onClose:f,busy:g=!1}){let h=(0,c.useRef)(null);return(0,c.useEffect)(()=>{h.current?.showModal()},[]),(0,b.jsxs)("dialog",{ref:h,"aria-labelledby":"dialog-title",onCancel:a=>{a.preventDefault(),g||f()},children:[(0,b.jsxs)("div",{className:"dialog-heading",children:[(0,b.jsx)("h2",{id:"dialog-title",children:a}),(0,b.jsx)("button",{type:"button","aria-label":"Đóng hộp thoại",disabled:g,onClick:f,children:(0,b.jsx)(d.X,{size:20})})]}),e]})}])}];
+
+//# sourceMappingURL=src_components_dialog_tsx_1v-8pg2ecbxvm._.js.map

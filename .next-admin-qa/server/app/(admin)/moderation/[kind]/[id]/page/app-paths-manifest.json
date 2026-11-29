@@ -1,0 +1,3 @@
+{
+  "/(admin)/moderation/[kind]/[id]/page": "app/(admin)/moderation/[kind]/[id]/page.js"
+}

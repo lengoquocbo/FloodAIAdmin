@@ -1,0 +1,27 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/3qfy96eoyh-ek.js"
+3:I[39756,["$2"],"default"]
+4:"/_next/static/chunks/3kef7d1u1f35v.js"
+5:I[58298,["$2","$4"],"default"]
+6:I[37457,["$2"],"default"]
+7:"/_next/static/chunks/3zt_16xndew4w.js"
+8:I[22016,["$2","$7"],""]
+d:I[97367,["$2"],"OutletBoundary"]
+e:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$2"],"$11"]
+13:"MetadataBoundary"
+14:I[97367,["$2"],"$13"]
+:HL["/_next/static/chunks/01-jocyy59_o2.css","style"]
+a:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":["$Lc",null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$a"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/01-jocyy59_o2.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3qfy96eoyh-ek.js","async":true}]],["$","html",null,{"lang":"vi","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$5","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"/_next/static/chunks/3kef7d1u1f35v.js","async":true}]],"template":["$","$L6",null,{}],"notFound":[["$","main",null,{"className":"auth-wait","children":[["$","h1",null,{"children":"Không tìm thấy trang"}],["$","$L8",null,{"href":"/moderation","children":"Về hàng chờ kiểm duyệt"}]]}],[]]}]}]}]]}],"p":"$@9","v":null,"s":"$a"},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"FloodAI · Quản trị"}],["$","meta","1",{"name":"description","content":"Không gian quản trị FloodAI"}]]}]}],null]}],null]}],"p":"$@15","v":null,"s":"$a"}},"a":"$@16","u":"$@17","b":"89PweYu8eqMio7EgTfBhk"}
+c:E{"digest":"NEXT_REDIRECT;replace;/moderation;307;"}
+f:null
+a:300
+17:true
+a:C
+16:0
+9:"$undefined"
+15:"$undefined"
+10:"$undefined"

@@ -1,0 +1,7 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/auth/logout/route.js")
+R.c("server/chunks/[externals]__12s2uxrv8n30f._.js")
+R.c("server/chunks/[root-of-the-server]__18a4e3tjze413._.js")
+R.c("server/chunks/_0ijccsicztc4a._.js")
+R.c("server/chunks/_next-internal_server_app_api_auth_logout_route_actions_0regwyrnie28t.js")
+R.m(83932)
+module.exports=R.m(83932).exports

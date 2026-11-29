@@ -1,0 +1,12 @@
+{
+  "/(admin)/[section]/page": "/[section]",
+  "/(admin)/moderation/[kind]/[id]/page": "/moderation/[kind]/[id]",
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/api/auth/login/route": "/api/auth/login",
+  "/api/auth/logout/route": "/api/auth/logout",
+  "/api/auth/me/route": "/api/auth/me",
+  "/api/backend/[...path]/route": "/api/backend/[...path]",
+  "/login/page": "/login",
+  "/page": "/"
+}
