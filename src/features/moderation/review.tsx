@@ -3,7 +3,13 @@ import Link from "next/link";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { api, time, label } from "@/lib/client-api";
-import type { History, Page, QueueItem } from "@/lib/contracts";
+import type {
+  AssessedQueueItem,
+  History,
+  Page,
+  QueueItem,
+} from "@/lib/contracts";
+import { AiDetail } from "./ai-hint";
 import {
   Badge,
   Heading,
@@ -43,6 +49,16 @@ export function Review({ kind, id }: { kind: "post" | "comment"; id: number }) {
     version,
   );
   const item = resource.data?.items.find((row) => row.id === id);
+  // Gợi ý AI tải riêng và độc lập với `resource`: kết quả AI và đối chiếu mưa đổi theo thời gian, nên không được dùng
+  // trong phép so sánh snapshot ở decide(); nếu AI lỗi thì việc duyệt/từ chối vẫn hoạt động.
+  const assessed = useResource<Page<AssessedQueueItem>>(
+    path.replace(
+      "admin/moderation/queue?",
+      "admin/moderation/queue/assessed?",
+    ),
+    version,
+  );
+  const aiRow = assessed.data?.items.find((row) => row.item.id === id);
   async function decide() {
     if (!decision || !item) return;
     setBusy(true);
@@ -161,6 +177,11 @@ export function Review({ kind, id }: { kind: "post" | "comment"; id: number }) {
             )}
           </article>
           <aside className="review-panel">
+            <AiDetail
+              row={aiRow}
+              loading={assessed.loading}
+              error={assessed.error}
+            />
             <section className="surface padded">
               <h3>Hướng dẫn kiểm duyệt</h3>
               <p>

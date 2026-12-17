@@ -91,3 +91,27 @@ test("new admin routes accept only supported methods and scoped identifiers", ()
     assert.equal(allowedBackend(method, path), false, method + " " + path);
   }
 });
+
+test("AI moderation routes are allowed with the exact method only", () => {
+  assert.equal(
+    allowedBackend("GET", "admin/moderation/queue/assessed"),
+    true,
+  );
+  assert.equal(allowedBackend("POST", "admin/moderation/assess"), true);
+  for (const [method, path] of [
+    ["POST", "admin/moderation/queue/assessed"],
+    ["GET", "admin/moderation/assess"],
+    ["PUT", "admin/moderation/assess"],
+    ["DELETE", "admin/moderation/assess"],
+    ["GET", "admin/moderation/queue/assessed/"],
+    ["GET", "admin/moderation/queue/assessed/1"],
+    ["GET", "admin/moderation/queue/assess"],
+    ["GET", "admin/moderation/queue/../assessed"],
+    ["GET", "admin/moderation/queue/%61ssessed"],
+    ["POST", "admin/moderation/assess/1"],
+    ["POST", "admin/moderation/assess?x=1"],
+    ["GET", "admin/moderation/queue/assessed?kind=post"],
+  ]) {
+    assert.equal(allowedBackend(method, path), false, method + " " + path);
+  }
+});

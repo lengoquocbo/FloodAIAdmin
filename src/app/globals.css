@@ -1077,3 +1077,27 @@ dialog::backdrop {
     flex-direction: column;
   }
 }
+.badge.danger {
+  background: #fdecec;
+  color: #991b1b;
+}
+.ai-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.ai-badges small {
+  color: var(--muted);
+}
+.ai-panel h4 {
+  margin: 16px 0 6px;
+}
+.ai-panel ul {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+.ai-panel .score-list {
+  list-style: none;
+  padding-left: 0;
+}

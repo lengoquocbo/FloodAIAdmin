@@ -108,6 +108,20 @@ export function label(value: unknown): string {
     BASIN: "Hệ thống sông",
     STATION: "Trạm quan trắc",
     METRIC: "Thông số đo",
+    LIKELY_OK: "Có vẻ ổn",
+    REVIEW: "Nên xem kỹ",
+    REVIEW_HIGH: "Ưu tiên xem",
+    LOW: "Thấp",
+    MEDIUM: "Trung bình",
+    HIGH: "Cao",
+    NO_CHECKABLE_CLAIM: "Không có khẳng định đối chiếu được",
+    SUPPORTED_BY_DATA: "Khớp dữ liệu hệ thống",
+    NOT_SUPPORTED_BY_DATA: "Chưa khớp dữ liệu hệ thống",
+    INCONCLUSIVE: "Chưa đủ để kết luận",
+    LISFLOOD_LOCAL: "LISFLOOD chạy cục bộ",
+    LISFLOOD_LOCAL_RUN: "Chạy mô hình LISFLOOD cục bộ, không phải sản phẩm GloFAS chính thức",
+    RAINFALL_FORCING_OPEN_METEO_FORECAST: "Mưa đầu vào là dự báo Open-Meteo",
+    LISFLOOD_NOT_LOCALLY_CALIBRATED: "Chưa hiệu chỉnh và chưa kiểm định với số đo thực",
   };
   return value === null || value === undefined
     ? "Chưa có thông tin"
