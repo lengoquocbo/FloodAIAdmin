@@ -124,6 +124,40 @@ test(
       )
     ).json();
     assert.equal(queue.items[0].id, 101);
+    // Gợi ý AI đi qua BFF: cần phiên, đúng hình dạng JSON, và POST cần cùng nguồn gốc.
+    assert.equal(
+      (
+        await get(
+          "/api/backend/admin/moderation/queue/assessed?kind=post&page=1&pageSize=20",
+        )
+      ).status,
+      401,
+    );
+    const assessed = await (
+      await get(
+        "/api/backend/admin/moderation/queue/assessed?kind=post&page=1&pageSize=20&sort=risk",
+        cookie,
+      )
+    ).json();
+    assert.equal(assessed.items[0].item.id, 101);
+    assert.equal(assessed.items[0].assessment.suggestion, "LIKELY_OK");
+    assert.equal(assessed.items[0].verificationLevel, "MEDIUM");
+    assert.equal(assessed.items[0].dataCheck.status, "NOT_SUPPORTED_BY_DATA");
+    const aiPost = (text: string, source = origin) =>
+      post("/api/backend/admin/moderation/assess", { text }, cookie, source);
+    assert.equal((await aiPost("Mày ngu lắm")).status, 200);
+    assert.equal(
+      (await (await aiPost("Mày ngu lắm")).json()).suggestion,
+      "REVIEW_HIGH",
+    );
+    assert.equal((await aiPost("x", "http://evil.test")).status, 403);
+    assert.equal((await aiPost("__ai_down__")).status, 503);
+    assert.equal(
+      (
+        await get("/api/backend/admin/moderation/assess", cookie)
+      ).status,
+      404,
+    );
     // Mutates fixture data only, never the user's database.
     assert.equal(
       (

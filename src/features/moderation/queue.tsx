@@ -12,7 +12,14 @@ import {
   useResource,
   normalize,
 } from "@/components/ui";
-import type { CatalogRow, Page, QueueItem } from "@/lib/contracts";
+import type {
+  AssessedQueueItem,
+  CatalogRow,
+  Page,
+  QueueItem,
+} from "@/lib/contracts";
+import { AiBadges } from "./ai-hint";
+import { fromPlain, hasAiData } from "./ai-model";
 export function ModerationQueue() {
   const params = useSearchParams(),
     router = useRouter(),
@@ -21,15 +28,34 @@ export function ModerationQueue() {
   const [version, setVersion] = useState(0),
     [query, setQuery] = useState(params.get("q") || ""),
     [area, setArea] = useState(params.get("area") || "");
-  const { data, error, loading } = useResource<Page<QueueItem>>(
-    "admin/moderation/queue?kind=" +
-      kind +
-      "&page=" +
-      page +
-      "&pageSize=20&unassigned=" +
-      (params.get("unassigned") === "true"),
+  const sort = params.get("sort") === "risk" ? "risk" : "";
+  const queueQuery =
+    "?kind=" +
+    kind +
+    "&page=" +
+    page +
+    "&pageSize=20&unassigned=" +
+    (params.get("unassigned") === "true");
+  // Hàng chờ kèm gợi ý AI. Nếu endpoint này lỗi (backend cũ hoặc dịch vụ hỏng) thì lùi về hàng chờ thường để
+  // việc kiểm duyệt không bị chặn bởi AI.
+  const assessed = useResource<Page<AssessedQueueItem>>(
+    "admin/moderation/queue/assessed" +
+      queueQuery +
+      (sort ? "&sort=risk" : ""),
     version,
   );
+  const plain = useResource<Page<QueueItem>>(
+    assessed.error ? "admin/moderation/queue" + queueQuery : null,
+    version,
+  );
+  const usingFallback = !!assessed.error && !!plain.data;
+  const data: Page<AssessedQueueItem> | undefined =
+    assessed.data ??
+    (plain.data
+      ? { ...plain.data, items: fromPlain(plain.data.items) }
+      : undefined);
+  const loading = assessed.loading || (!!assessed.error && plain.loading);
+  const error = assessed.error && !plain.data ? plain.error : undefined;
   const areas = useResource<CatalogRow[]>("admin/catalog/areas");
   const areaName = (id: number) =>
     String(areas.data?.find((a) => a.id === id)?.name || "Khu vực #" + id);
@@ -42,7 +68,7 @@ export function ModerationQueue() {
     router.push("/moderation?" + next);
   }
   const rows = data?.items.filter(
-    (row) =>
+    ({ item: row }) =>
       (!area || String(row.areaId) === area) &&
       normalize(
         (row.title || "") + " " + row.content + " " + row.author.displayName,
@@ -123,6 +149,16 @@ export function ModerationQueue() {
           />
           Chưa có kiểm duyệt viên phụ trách
         </label>
+        <label>
+          Sắp xếp
+          <select
+            value={sort}
+            onChange={(e) => navigate({ sort: e.target.value, page: "1" })}
+          >
+            <option value="">Mặc định</option>
+            <option value="risk">Ưu tiên theo gợi ý AI (trong trang)</option>
+          </select>
+        </label>
         <button type="submit">Áp dụng bộ lọc</button>
         <button
           type="button"
@@ -140,6 +176,18 @@ export function ModerationQueue() {
       {areas.error && (
         <Notice tone="error">
           Chưa tải được tên khu vực. Nội dung vẫn hiển thị với mã khu vực.
+        </Notice>
+      )}
+      {usingFallback && (
+        <Notice>
+          Không lấy được gợi ý AI nên hàng chờ hiển thị không kèm AI. Việc duyệt
+          vẫn hoạt động bình thường.
+        </Notice>
+      )}
+      {!usingFallback && !loading && data && !hasAiData(data.items) && (
+        <Notice>
+          Dịch vụ AI chưa được bật hoặc không phản hồi. Hàng chờ hiển thị không
+          kèm gợi ý.
         </Notice>
       )}
       <section className="surface">
@@ -167,12 +215,15 @@ export function ModerationQueue() {
                   <th>Tác giả</th>
                   <th>Khu vực</th>
                   <th>Ảnh</th>
+                  <th>Gợi ý AI</th>
                   <th>Trạng thái</th>
                   <th>Thao tác</th>
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row) => (
+                {rows.map((entry) => {
+                  const row = entry.item;
+                  return (
                   <tr key={row.id}>
                     <td data-label="Nội dung">
                       <strong>{row.title || "Bình luận #" + row.id}</strong>
@@ -192,6 +243,9 @@ export function ModerationQueue() {
                       ) : (
                         "Không có ảnh"
                       )}
+                    </td>
+                    <td data-label="Gợi ý AI">
+                      <AiBadges row={entry} />
                     </td>
                     <td data-label="Trạng thái">
                       <Badge tone="warning">◷ Chờ duyệt</Badge>
@@ -214,7 +268,8 @@ export function ModerationQueue() {
                       </Link>
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>

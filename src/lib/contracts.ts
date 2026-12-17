@@ -22,6 +22,38 @@ export type QueueItem = {
   content: string;
   media: { id: number; mediaType: string; sortOrder: number }[];
 };
+export type RiskLevel = "LOW" | "MEDIUM" | "HIGH";
+export type AiSuggestion = "LIKELY_OK" | "REVIEW" | "REVIEW_HIGH";
+export type DataCheckStatus =
+  | "NO_CHECKABLE_CLAIM"
+  | "SUPPORTED_BY_DATA"
+  | "NOT_SUPPORTED_BY_DATA"
+  | "INCONCLUSIVE";
+/** Gợi ý của AI cho người kiểm duyệt. Không thay thế quyết định của người. */
+export type ContentAssessment = {
+  suggestion: AiSuggestion;
+  scores: Record<string, number>;
+  reasons: string[];
+  modelVersion: string;
+  verification: {
+    score: number;
+    level: RiskLevel;
+    signals: string[];
+    styleScore: number | null;
+  } | null;
+};
+/** Đối chiếu khẳng định về mưa với dữ liệu thời tiết hệ thống có; không phải kiểm tra sự thật. */
+export type DataCheck = {
+  status: DataCheckStatus;
+  summary: string;
+  evidence: string[];
+};
+export type AssessedQueueItem = {
+  item: QueueItem;
+  assessment: ContentAssessment | null;
+  dataCheck: DataCheck | null;
+  verificationLevel: RiskLevel;
+};
 export type Report = {
   id: number;
   reporterId: number;

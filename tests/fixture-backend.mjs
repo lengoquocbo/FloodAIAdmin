@@ -200,6 +200,18 @@ const forecast = {
   dataQuality: { status: "VALID", isStale: false, limitations: [] },
   limitations: [],
 };
+// Gợi ý AI giả cho fixture (cùng hình dạng JSON camelCase của backend). Không phải kết quả mô hình thật.
+function assess(text) {
+  const abusive = /ngu|chửi/i.test(text);
+  return {
+    suggestion: abusive ? "REVIEW_HIGH" : "LIKELY_OK",
+    scores: { toxic: abusive ? 0.95 : 0.01, abusive: abusive ? 0.99 : 0.02, spam: 0 },
+    reasons: abusive ? ["ngôn từ xúc phạm"] : [],
+    modelVersion: "fixture-v1",
+    verification: { score: 0.4, level: "MEDIUM", signals: ["kêu gọi chia sẻ dây chuyền (chia se gap)"], styleScore: null },
+    priority: abusive ? 0 : 2,
+  };
+}
 function page(items, url) {
   const n = Number(url.searchParams.get("page") || 1),
     size = Number(url.searchParams.get("pageSize") || 20);
@@ -343,6 +355,29 @@ http
         200,
         page(url.searchParams.get("kind") === "comment" ? [] : posts, url),
       );
+    if (path === "/api/v1/admin/moderation/queue/assessed")
+      return send(
+        200,
+        page(
+          (url.searchParams.get("kind") === "comment" ? [] : posts).map(
+            (item) => ({
+              item,
+              assessment: assess(item.content),
+              dataCheck: {
+                status: "NOT_SUPPORTED_BY_DATA",
+                summary: "Dữ liệu kiểm thử — không phải đối chiếu thật.",
+                evidence: ["Mưa cả ngày hôm nay (mô hình): 0 mm"],
+              },
+              verificationLevel: "MEDIUM",
+            }),
+          ),
+          url,
+        ),
+      );
+    if (path === "/api/v1/admin/moderation/assess" && req.method === "POST") {
+      if (String(body.text || "").includes("__ai_down__")) return send(503);
+      return send(200, assess(String(body.text || "")));
+    }
     if (path === "/api/v1/admin/moderation/history")
       return send(200, page(history, url));
     if (path === "/api/v1/admin/content-reports")

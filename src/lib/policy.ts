@@ -28,6 +28,7 @@ export function allowedBackend(method: string, path: string): boolean {
   const routes: Record<string, RegExp[]> = {
     GET: [
       /^admin\/moderation\/(queue|history)$/,
+      /^admin\/moderation\/queue\/assessed$/,
       /^admin\/content-reports(?:\/history)?$/,
       new RegExp("^admin/catalog/" + collections + "$"),
       /^admin\/catalog\/actions$/,
@@ -43,6 +44,7 @@ export function allowedBackend(method: string, path: string): boolean {
     POST: [
       new RegExp("^admin/(posts|comments)/" + id + "/(approve|reject|hide)$"),
       new RegExp("^admin/content-reports/" + id + "/resolve$"),
+      /^admin\/moderation\/assess$/,
       new RegExp("^admin/catalog/" + collections + "$"),
     ],
     PUT: [

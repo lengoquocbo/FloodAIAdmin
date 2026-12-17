@@ -96,7 +96,7 @@ function ForecastDetail({
                     ...(data.dataQuality?.limitations ?? []),
                   ]),
                 ).map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item}>{label(item)}</li>
                 ))}
               </ul>
             </Notice>
@@ -146,7 +146,7 @@ function ForecastDetail({
           )}
           <h3>Nguồn và thời gian</h3>
           <p>
-            {data.source} · {data.modelVersion}
+            {label(data.source)} · {data.modelVersion}
             <br />
             Lấy dữ liệu: {time(data.fetchedAt)}
           </p>
